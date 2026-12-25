@@ -1,0 +1,2483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CANISH DIGITAL | Design • Develop • Deliver</title>
+    <style>
+        /* ==========================================================================
+           1. RESET & BASE STYLES
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-dark: #07090E;
+            --bg-card: #0E121B;
+            --bg-card-alt: #151B27;
+            --bg-elevated: #1C2434;
+            --gold-light: #FFF1C5;
+            --gold-main: #D4AF37;
+            --gold-mid: #C59B27;
+            --gold-dark: #946E19;
+            --text-white: #FFFFFF;
+            --text-main: #E2E8F0;
+            --text-muted: #94A3B8;
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            --font-heading: 'Georgia', 'Times New Roman', serif;
+            --gold-gradient-text: linear-gradient(135deg, #FFF7D6 0%, #E6CA75 40%, #D4AF37 70%, #F5E1A4 100%);
+            --gold-button-gradient: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B88E28 100%);
+            --gold-button-hover: linear-gradient(135deg, #FFFFFF 0%, #F5E1A4 50%, #D4AF37 100%);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-full: 9999px;
+            --shadow-gold: 0 0 25px rgba(212, 175, 55, 0.2);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-main);
+            border-radius: var(--radius-sm);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-light);
+        }
+
+        /* ==========================================================================
+           2. TYPOGRAPHY & GRADIENTS
+           ========================================================================== */
+        .gold-text {
+            background: var(--gold-gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .heading-font {
+            font-family: var(--font-heading);
+            letter-spacing: 0.02em;
+        }
+
+        /* ==========================================================================
+           3. LAYOUT CONTAINER & UTILITIES
+           ========================================================================== */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 1rem;
+            border-radius: var(--radius-full);
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--gold-light);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .btn-gold {
+            background: var(--gold-button-gradient);
+            color: var(--bg-dark);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-button-hover);
+            box-shadow: var(--shadow-gold);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: var(--bg-card-alt);
+            color: var(--gold-light);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-elevated);
+            border-color: var(--gold-main);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           4. NAVIGATION BAR
+           ========================================================================== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(7, 9, 14, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .emblem {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--gold-button-gradient);
+            padding: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+        }
+
+        .emblem-inner {
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-weight: 900;
+            font-size: 1.15rem;
+        }
+
+        .brand-text-wrap {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-white);
+            letter-spacing: 0.05em;
+            line-height: 1.1;
+        }
+
+        .brand-tagline {
+            font-size: 0.65rem;
+            color: var(--gold-main);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--gold-main);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gold-main);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-drawer {
+            display: none;
+            background: var(--bg-card);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 1.5rem;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mobile-drawer.active {
+            display: flex;
+        }
+
+        /* ==========================================================================
+           5. HERO SECTION
+           ========================================================================== */
+        .hero {
+            position: relative;
+            padding: 5rem 0 3rem;
+            text-align: center;
+            background: radial-gradient(circle at top center, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3.75rem);
+            font-weight: 800;
+            color: var(--text-white);
+            line-height: 1.15;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .hero-subtitle {
+            max-width: 780px;
+            margin: 0 auto 2.5rem;
+            color: var(--text-muted);
+            font-size: clamp(0.95rem, 2vw, 1.15rem);
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-highlights {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .highlight-item svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--gold-main);
+            flex-shrink: 0;
+        }
+
+        /* ==========================================================================
+           6. PRICING & FILTER SECTION
+           ========================================================================== */
+        .pricing-section {
+            padding: 4rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 4vw, 2.75rem);
+            font-weight: 800;
+            color: var(--text-white);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.4rem;
+            border-radius: var(--radius-full);
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--text-main);
+            font-size: 0.825rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--gold-button-gradient);
+            color: var(--bg-dark);
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        /* 4-COLUMN CARDS GRID */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            align-items: stretch;
+            margin-top: 2.5rem;
+        }
+
+        .plan-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .plan-card:hover {
+            border-color: var(--gold-main);
+            box-shadow: var(--shadow-gold);
+            transform: translateY(-5px);
+        }
+
+        .plan-card.highlighted {
+            border-color: var(--gold-main);
+            background: linear-gradient(180deg, var(--bg-card-alt) 0%, var(--bg-card) 100%);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--gold-main);
+            color: var(--bg-dark);
+            font-size: 0.65rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            padding: 0.25rem 0.75rem;
+            border-bottom-left-radius: var(--radius-md);
+            letter-spacing: 0.05em;
+        }
+
+        .card-icon-wrap {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 1.25rem;
+            background: var(--bg-card-alt);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-icon-wrap svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--gold-main);
+        }
+
+        .card-title {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            font-weight: 800;
+            text-align: center;
+            color: var(--text-white);
+        }
+
+        .card-subtitle {
+            font-size: 0.725rem;
+            font-weight: 700;
+            color: var(--gold-main);
+            text-transform: uppercase;
+            text-align: center;
+            letter-spacing: 0.08em;
+            margin-bottom: 1rem;
+        }
+
+        .card-quote {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed rgba(212, 175, 55, 0.2);
+            border-radius: var(--radius-sm);
+            padding: 0.6rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 1.25rem;
+            font-style: italic;
+        }
+
+        .features-header {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding-bottom: 0.5rem;
+            border-b: 1px solid rgba(212, 175, 55, 0.2);
+            margin-bottom: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.775rem;
+            color: var(--text-main);
+            line-height: 1.35;
+        }
+
+        .feature-item.special {
+            color: var(--gold-light);
+            font-weight: 700;
+        }
+
+        .feature-item svg {
+            width: 14px;
+            height: 14px;
+            fill: var(--gold-main);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .suitable-box {
+            background: var(--bg-card-alt);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: var(--radius-md);
+            padding: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .suitable-title {
+            font-size: 0.675rem;
+            font-weight: 800;
+            color: var(--gold-main);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .suitable-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+
+        .suitable-tag {
+            background: var(--bg-dark);
+            color: var(--text-muted);
+            font-size: 0.65rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* ==========================================================================
+           7. COMPARISON TABLE SECTION
+           ========================================================================== */
+        .comparison-section {
+            padding: 4rem 0;
+            background: var(--bg-card);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            background: var(--bg-dark);
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+            text-align: left;
+            font-size: 0.825rem;
+        }
+
+        .compare-table th {
+            background: var(--bg-card-alt);
+            color: var(--gold-light);
+            padding: 1.25rem 1rem;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            text-align: center;
+        }
+
+        .compare-table th:first-child {
+            text-align: left;
+            width: 30%;
+        }
+
+        .compare-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: var(--text-main);
+        }
+
+        .compare-table td:first-child {
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-white);
+        }
+
+        .compare-table tr:hover td {
+            background: rgba(212, 175, 55, 0.03);
+        }
+
+        .check-icon {
+            width: 16px;
+            height: 16px;
+            fill: var(--gold-main);
+            display: inline-block;
+        }
+
+        .cross-icon {
+            color: #475569;
+            font-weight: bold;
+        }
+
+        /* ==========================================================================
+           8. WHY CHOOSE CANISH DIGITAL
+           ========================================================================== */
+        .why-us-section {
+            padding: 5rem 0;
+        }
+
+        .features-pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .pillar-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: var(--radius-md);
+            padding: 1.75rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .pillar-card:hover {
+            border-color: var(--gold-main);
+            transform: translateY(-4px);
+        }
+
+        .pillar-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+        }
+
+        .pillar-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--gold-main);
+        }
+
+        .pillar-title {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 0.5rem;
+        }
+
+        .pillar-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* ==========================================================================
+           9. CONTACT & FOOTER SECTION
+           ========================================================================== */
+        .contact-section {
+            padding: 4rem 0;
+            background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-card) 100%);
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: var(--radius-md);
+            padding: 1.75rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--gold-button-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .contact-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--bg-dark);
+        }
+
+        .contact-title {
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-detail {
+            font-size: 0.85rem;
+            color: var(--gold-light);
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        .banner-cta {
+            background: var(--gold-button-gradient);
+            padding: 2px;
+            border-radius: var(--radius-lg);
+            margin-top: 2rem;
+        }
+
+        .banner-inner {
+            background: var(--bg-dark);
+            border-radius: calc(var(--radius-lg) - 2px);
+            padding: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .banner-text h3 {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-white);
+        }
+
+        .banner-text p {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-top: 0.35rem;
+            max-width: 600px;
+        }
+
+        footer {
+            padding: 2rem 0;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            font-size: 0.775rem;
+            color: var(--text-muted);
+        }
+
+        .footer-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* ==========================================================================
+           10. MODAL & TOAST NOTIFICATIONS
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--bg-card);
+            border: 1px solid var(--gold-main);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 520px;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.25);
+            animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .modal-close:hover {
+            color: var(--text-white);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            margin-bottom: 0.35rem;
+            text-transform: uppercase;
+        }
+
+        .form-control {
+            width: 100%;
+            background: var(--bg-dark);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: var(--radius-sm);
+            padding: 0.75rem;
+            color: var(--text-white);
+            font-size: 0.85rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--gold-main);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Toast Popup */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 300;
+            background: var(--bg-card-alt);
+            border: 1px solid var(--gold-main);
+            color: var(--gold-light);
+            padding: 0.85rem 1.5rem;
+            border-radius: var(--radius-md);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--transition);
+            pointer-events: none;
+        }
+
+        .toast.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-wa {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            z-index: 150;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #25D366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            transition: var(--transition);
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.1);
+        }
+
+        .floating-wa svg {
+            width: 30px;
+            height: 30px;
+            fill: #FFFFFF;
+        }
+
+        /* ==========================================================================
+           11. MEDIA QUERIES (RESPONSIVENESS)
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .contact-grid {
+                grid-template-columns: repeat(1, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            .mobile-toggle {
+                display: block;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .banner-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero {
+                padding: 3rem 0 2rem;
+            }
+        }
+
+        /* ==========================================================================
+           12. APP DEVELOPMENT, DIGITAL MARKETING & ADDITIONAL INFO (ADDED)
+           ========================================================================== */
+        .services-extra-section {
+            padding: 4.5rem 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .services-extra-section.alt-bg {
+            background: var(--bg-card);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .tech-pill-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .tech-pill {
+            padding: 0.35rem 0.9rem;
+            border-radius: var(--radius-full);
+            background: var(--bg-card-alt);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            color: var(--gold-light);
+            font-size: 0.725rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .info-card {
+            background: var(--bg-dark);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            border-radius: var(--radius-md);
+            padding: 1.75rem;
+            transition: var(--transition);
+        }
+
+        .info-card:hover {
+            border-color: var(--gold-main);
+            transform: translateY(-4px);
+        }
+
+        .info-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            color: var(--text-white);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .info-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .info-list li {
+            font-size: 0.825rem;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .info-list span.val {
+            color: var(--gold-light);
+            font-weight: 600;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            margin-top: 2.5rem;
+        }
+
+        .process-step {
+            background: var(--bg-dark);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: var(--radius-md);
+            padding: 1.5rem 1.25rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .process-step:hover {
+            border-color: var(--gold-main);
+            transform: translateY(-3px);
+        }
+
+        .step-num {
+            font-family: var(--font-heading);
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--gold-main);
+            opacity: 0.85;
+            line-height: 1;
+            margin-bottom: 0.75rem;
+        }
+
+        .process-step h4 {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            color: var(--text-white);
+            margin-bottom: 0.4rem;
+        }
+
+        .process-step p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .faq-wrap {
+            max-width: 860px;
+            margin: 3rem auto 0;
+        }
+
+        .faq-heading {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: var(--text-white);
+            text-align: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .faq-item {
+            background: var(--bg-dark);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item.open {
+            border-color: var(--gold-main);
+        }
+
+        .faq-question {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text-white);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: left;
+            padding: 1.1rem 1.25rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .faq-question:hover {
+            color: var(--gold-light);
+        }
+
+        .faq-icon {
+            color: var(--gold-main);
+            font-size: 1.2rem;
+            font-weight: 700;
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 220px;
+        }
+
+        .faq-answer p {
+            padding: 0 1.25rem 1.15rem;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1024px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .nav-menu {
+                gap: 1.15rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--gold-main)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        <span id="toast-text">Message copied successfully!</span>
+    </div>
+
+    <!-- Floating WhatsApp CTA -->
+    <a href="https://wa.me/919972185316?text=Hi%20Canish%20Digital,%20I'd%20like%20to%20inquire%20about%20your%20services." 
+       target="_blank" class="floating-wa" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+    </a>
+
+    <!-- Header / Navbar -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="#" class="brand-logo">
+                    <div class="emblem">
+                        <div class="emblem-inner">
+                            <span class="gold-text">CD</span>
+                        </div>
+                    </div>
+                    <div class="brand-text-wrap">
+                        <span class="brand-name">CANISH <span class="gold-text">DIGITAL</span></span>
+                        <span class="brand-tagline">Design • Develop • Deliver</span>
+                    </div>
+                </a>
+
+                <ul class="nav-menu">
+                    <li><a href="#plans" class="nav-link">Pricing Plans</a></li>
+                    <li><a href="#comparison" class="nav-link">Compare Features</a></li>
+                    <li><a href="#app-development" class="nav-link">App Dev</a></li>
+                    <li><a href="#digital-marketing" class="nav-link">Marketing</a></li>
+                    <li><a href="#why-us" class="nav-link">Why Choose Us</a></li>
+                    <li><a href="#additional-info" class="nav-link">More Info</a></li>
+                    <li><a href="#contact" class="nav-link">Contact Us</a></li>
+                </ul>
+
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <a href="https://wa.me/919972185316" target="_blank" class="btn btn-gold" style="font-size: 0.775rem; padding: 0.6rem 1.25rem;">
+                        <span>Quick Inquiry</span>
+                    </a>
+                    <button class="mobile-toggle" id="menuToggle" aria-label="Toggle Menu">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="var(--gold-main)"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer">
+            <a href="#plans" class="nav-link" onclick="closeMobileMenu()">Pricing Plans</a>
+            <a href="#comparison" class="nav-link" onclick="closeMobileMenu()">Compare Features</a>
+            <a href="#app-development" class="nav-link" onclick="closeMobileMenu()">App Development</a>
+            <a href="#digital-marketing" class="nav-link" onclick="closeMobileMenu()">Digital Marketing</a>
+            <a href="#why-us" class="nav-link" onclick="closeMobileMenu()">Why Choose Us</a>
+            <a href="#additional-info" class="nav-link" onclick="closeMobileMenu()">More Info</a>
+            <a href="#contact" class="nav-link" onclick="closeMobileMenu()">Contact Us</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="badge">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="var(--gold-main)"><path d="M12 2L1 21h22L12 2zm0 3.5L19.8 19H4.2L12 5.5z"/></svg>
+                <span>Your Growth, Our Digital Expertise</span>
+            </div>
+            
+            <h1 class="hero-title heading-font">
+                High-Impact Web Solutions <br />
+                <span class="gold-text">Engineered For Growth</span>
+            </h1>
+            
+            <p class="hero-subtitle">
+                From responsive startup websites to enterprise custom applications. Explore our transparent, feature-rich web development packages tailored to your brand.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#plans" class="btn btn-gold">Explore Packages</a>
+                <button onclick="openModal()" class="btn btn-outline">Get Custom Quote</button>
+            </div>
+
+            <!-- Ticker / Highlight Bar -->
+            <div class="hero-highlights">
+                <div class="highlight-item">
+                    <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+                    <span>Mobile Responsive</span>
+                </div>
+                <div class="highlight-item">
+                    <svg viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.48 2.54l2.6 1.53c.56-1.24.88-2.62.88-4.07 0-5.18-3.95-9.45-9-9.95zM12 19c-3.87 0-7-3.13-7-7 0-3.53 2.61-6.43 6-6.92V2.05C5.95 2.55 2 6.82 2 12c0 5.52 4.48 10 10 10 2.67 0 5.1-.98 6.97-2.61l-2.12-2.12C15.54 18.39 13.86 19 12 19z"/></svg>
+                    <span>SEO & Speed Optimized</span>
+                </div>
+                <div class="highlight-item">
+                    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8s0 0 0 0z"/></svg>
+                    <span>SSL Security Setup</span>
+                </div>
+                <div class="highlight-item">
+                    <svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>
+                    <span>Dedicated Support</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="plans" class="pricing-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title heading-font">Our Web Development <span class="gold-text">Packages</span></h2>
+                <p class="section-desc">Clear, competitive pricing tiers crafted to fuel your digital transformation.</p>
+
+                <!-- Filter Controls -->
+                <div class="filter-bar">
+                    <button class="filter-btn active" onclick="filterPlans('all', this)">All Plans</button>
+                    <button class="filter-btn" onclick="filterPlans('startups', this)">Startups & Local</button>
+                    <button class="filter-btn" onclick="filterPlans('agencies', this)">Growing & Agencies</button>
+                    <button class="filter-btn" onclick="filterPlans('brands', this)">Brands & Scale</button>
+                    <button class="filter-btn" onclick="filterPlans('enterprise', this)">Enterprise</button>
+                </div>
+            </div>
+
+            <!-- 4 TIER CARDS GRID -->
+            <div class="cards-grid">
+                
+                <!-- 1. BASIC BUSINESS WEBSITE -->
+                <div class="plan-card" data-category="startups">
+                    <div>
+                        <div class="card-icon-wrap">
+                            <svg viewBox="0 0 24 24"><path d="M9.19 6.35c-2.04 2.29-3.44 5.58-3.57 9.15l.02.04c.73-.59 1.63-.94 2.61-.94.94 0 1.81.33 2.52.89L12 14.17l1.23 1.32c.71-.56 1.58-.89 2.52-.89.98 0 1.88.35 2.61.94l.02-.04c-.13-3.57-1.53-6.86-3.57-9.15L12 2 9.19 6.35zM12 18.5c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                        </div>
+                        <h3 class="card-title">BASIC</h3>
+                        <div class="card-subtitle">Business Website</div>
+                        <div class="card-quote">"Perfect for startups, local businesses & personal brands"</div>
+
+                        <div class="features-header">
+                            <span>INCLUDED FEATURES</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="var(--gold-main)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </div>
+
+                        <ul class="feature-list">
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Up to 5 Pages Website</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Responsive Mobile-Friendly Design</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Modern UI/UX Layout</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Contact Form Integration</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>WhatsApp Chat Integration</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Basic SEO Setup</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Fast Loading Website</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Social Media Integration</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>SSL Security Setup</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Google Map Integration</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Admin Panel Access</li>
+                            <li class="feature-item special"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>1 Month Free Support</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="suitable-box">
+                            <div class="suitable-title">SUITABLE FOR</div>
+                            <div class="suitable-tags">
+                                <span class="suitable-tag">Doctors</span>
+                                <span class="suitable-tag">Consultants</span>
+                                <span class="suitable-tag">Local Businesses</span>
+                                <span class="suitable-tag">Personal Brands</span>
+                                <span class="suitable-tag">Small Agencies</span>
+                            </div>
+                        </div>
+
+                        <button onclick="openModal('BASIC BUSINESS WEBSITE')" class="btn btn-gold" style="width: 100%;">Select Basic Plan</button>
+                    </div>
+                </div>
+
+                <!-- 2. STANDARD PROFESSIONAL WEBSITE -->
+                <div class="plan-card highlighted" data-category="agencies">
+                    <div class="popular-badge">Most Popular</div>
+                    <div>
+                        <div class="card-icon-wrap">
+                            <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+                        </div>
+                        <h3 class="card-title">STANDARD</h3>
+                        <div class="card-subtitle">Professional Website</div>
+                        <div class="card-quote">"Ideal for growing businesses & service providers"</div>
+
+                        <div class="features-header">
+                            <span>INCLUDED FEATURES</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="var(--gold-main)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </div>
+
+                        <ul class="feature-list">
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Up to 15 Pages Website</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Premium Custom Design</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Advanced UI/UX</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Speed Optimization</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>SEO Optimized Structure</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Blog Setup</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Lead Generation Forms</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>WhatsApp & Live Chat Integration</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Social Media Integration</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Gallery & Portfolio Section</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Basic On-Page SEO</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Security Optimization</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Admin Dashboard</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Google Analytics Integration</li>
+                            <li class="feature-item special"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>2 Months Free Support</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="suitable-box">
+                            <div class="suitable-title">SUITABLE FOR</div>
+                            <div class="suitable-tags">
+                                <span class="suitable-tag">Agencies</span>
+                                <span class="suitable-tag">Real Estate</span>
+                                <span class="suitable-tag">Education</span>
+                                <span class="suitable-tag">Corporate Businesses</span>
+                                <span class="suitable-tag">Service Companies</span>
+                            </div>
+                        </div>
+
+                        <button onclick="openModal('STANDARD PROFESSIONAL WEBSITE')" class="btn btn-gold" style="width: 100%;">Select Standard Plan</button>
+                    </div>
+                </div>
+
+                <!-- 3. PREMIUM BUSINESS WEBSITE -->
+                <div class="plan-card" data-category="brands">
+                    <div>
+                        <div class="card-icon-wrap">
+                            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        </div>
+                        <h3 class="card-title">PREMIUM</h3>
+                        <div class="card-subtitle">Business Website</div>
+                        <div class="card-quote">"Perfect for brands that need advanced features & performance"</div>
+
+                        <div class="features-header">
+                            <span>INCLUDED FEATURES</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="var(--gold-main)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </div>
+
+                        <ul class="feature-list">
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Up to 30 Pages Website</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Fully Custom Premium Design</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Dynamic Website Development</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Advanced Animations & Effects</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Custom Contact & Inquiry Forms</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>SEO Optimized Website</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Advanced Speed Optimization</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Blog & News Section</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Portfolio/Case Study Section</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>CRM/API Integrations</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Booking/Appointment System</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Multi-Language Support</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Google Analytics & Search Console Setup</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Advanced Security Features</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Priority Support</li>
+                            <li class="feature-item special"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>3 Months Free Support</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="suitable-box">
+                            <div class="suitable-title">SUITABLE FOR</div>
+                            <div class="suitable-tags">
+                                <span class="suitable-tag">Large Businesses</span>
+                                <span class="suitable-tag">Healthcare</span>
+                                <span class="suitable-tag">Travel</span>
+                                <span class="suitable-tag">Finance</span>
+                                <span class="suitable-tag">SaaS</span>
+                                <span class="suitable-tag">Growing Brands</span>
+                            </div>
+                        </div>
+
+                        <button onclick="openModal('PREMIUM BUSINESS WEBSITE')" class="btn btn-gold" style="width: 100%;">Select Premium Plan</button>
+                    </div>
+                </div>
+
+                <!-- 4. ENTERPRISE CUSTOM WEB SOLUTION -->
+                <div class="plan-card" data-category="enterprise">
+                    <div>
+                        <div class="card-icon-wrap">
+                            <svg viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
+                        </div>
+                        <h3 class="card-title">ENTERPRISE</h3>
+                        <div class="card-subtitle">Custom Web Solution</div>
+                        <div class="card-quote">"Best for enterprise businesses & custom web applications"</div>
+
+                        <div class="features-header">
+                            <span>INCLUDED FEATURES</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="var(--gold-main)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </div>
+
+                        <ul class="feature-list">
+                            <li class="feature-item special"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Unlimited Pages</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Fully Custom UI/UX Design</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Custom Web Application Development</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Advanced Admin Panel</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>API Integrations</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>CRM/ERP Integration</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Payment Gateway Integration</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Advanced Security & Firewall</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Custom Dashboard</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>User Login & Membership System</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Multi-Vendor/Marketplace Features</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Scalable Cloud Hosting Support</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>SEO & Analytics Setup</li>
+                            <li class="feature-item special"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>Dedicated Project Manager</li>
+                            <li class="feature-item special"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>Priority Technical Support</li>
+                            <li class="feature-item special"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>Ongoing Maintenance Support</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="suitable-box">
+                            <div class="suitable-title">SUITABLE FOR</div>
+                            <div class="suitable-tags">
+                                <span class="suitable-tag">Enterprise Businesses</span>
+                                <span class="suitable-tag">Web Applications</span>
+                                <span class="suitable-tag">Marketplaces</span>
+                                <span class="suitable-tag">Large Organizations</span>
+                            </div>
+                        </div>
+
+                        <button onclick="openModal('ENTERPRISE CUSTOM WEB SOLUTION')" class="btn btn-gold" style="width: 100%;">Select Enterprise Plan</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Side-by-Side Comparison Section -->
+    <section id="comparison" class="comparison-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title heading-font">Package <span class="gold-text">Comparison</span></h2>
+                <p class="section-desc">Analyze features side-by-side to make an informed decision for your project.</p>
+            </div>
+
+            <div class="table-responsive">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Key Capabilities</th>
+                            <th>BASIC</th>
+                            <th style="color: var(--gold-main); background: rgba(212,175,55,0.08);">STANDARD</th>
+                            <th>PREMIUM</th>
+                            <th>ENTERPRISE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Maximum Pages</td>
+                            <td>Up to 5</td>
+                            <td style="background: rgba(212,175,55,0.03);">Up to 15</td>
+                            <td>Up to 30</td>
+                            <td style="color: var(--gold-main); font-weight: 700;">Unlimited</td>
+                        </tr>
+                        <tr>
+                            <td>Design Standard</td>
+                            <td>Modern UI/UX</td>
+                            <td style="background: rgba(212,175,55,0.03);">Premium Custom</td>
+                            <td>Fully Custom Premium</td>
+                            <td style="color: var(--gold-main); font-weight: 700;">Custom Application UI/UX</td>
+                        </tr>
+                        <tr>
+                            <td>WhatsApp / Live Chat</td>
+                            <td><svg class="check-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td>
+                            <td style="background: rgba(212,175,55,0.03);"><svg class="check-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td>
+                            <td><svg class="check-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td>
+                            <td><svg class="check-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td>
+                        </tr>
+                        <tr>
+                            <td>Blog / News Module</td>
+                            <td><span class="cross-icon">—</span></td>
+                            <td style="background: rgba(212,175,55,0.03);"><svg class="check-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td>
+                            <td><svg class="check-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td>
+                            <td><svg class="check-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td>
+                        </tr>
+                        <tr>
+                            <td>Booking & Appointment System</td>
+                            <td><span class="cross-icon">—</span></td>
+                            <td style="background: rgba(212,175,55,0.03);"><span class="cross-icon">—</span></td>
+                            <td><svg class="check-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td>
+                            <td><svg class="check-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td>
+                        </tr>
+                        <tr>
+                            <td>CRM / API Integrations</td>
+                            <td><span class="cross-icon">—</span></td>
+                            <td style="background: rgba(212,175,55,0.03);"><span class="cross-icon">—</span></td>
+                            <td><svg class="check-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td>
+                            <td><svg class="check-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td>
+                        </tr>
+                        <tr>
+                            <td>Payment Gateway Integration</td>
+                            <td><span class="cross-icon">—</span></td>
+                            <td style="background: rgba(212,175,55,0.03);"><span class="cross-icon">—</span></td>
+                            <td><span class="cross-icon">—</span></td>
+                            <td><svg class="check-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td>
+                        </tr>
+                        <tr>
+                            <td>User Membership / Multi-Vendor</td>
+                            <td><span class="cross-icon">—</span></td>
+                            <td style="background: rgba(212,175,55,0.03);"><span class="cross-icon">—</span></td>
+                            <td><span class="cross-icon">—</span></td>
+                            <td><svg class="check-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></td>
+                        </tr>
+                        <tr>
+                            <td>Free Support Duration</td>
+                            <td>1 Month</td>
+                            <td style="background: rgba(212,175,55,0.03);">2 Months</td>
+                            <td>3 Months Priority</td>
+                            <td style="color: var(--gold-main); font-weight: 700;">Ongoing Technical Support</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Development Services Section -->
+    <section id="app-development" class="services-extra-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">Mobile Engineering</span>
+                <h2 class="section-title heading-font" style="margin-top: 0.75rem;">App Development <span class="gold-text">Services</span></h2>
+                <p class="section-desc">Custom Android, iOS, and cross-platform mobile applications designed for speed, security, and seamless user experiences.</p>
+                <div class="tech-pill-row">
+                    <span class="tech-pill">Android (Kotlin)</span>
+                    <span class="tech-pill">iOS (Swift)</span>
+                    <span class="tech-pill">Flutter</span>
+                    <span class="tech-pill">React Native</span>
+                    <span class="tech-pill">Firebase &amp; REST APIs</span>
+                    <span class="tech-pill">Play Store &amp; App Store Launch</span>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <!-- 1. ANDROID APP -->
+                <div class="plan-card">
+                    <div>
+                        <div class="card-icon-wrap">
+                            <svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25S6.31 12.75 7 12.75s1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
+                        </div>
+                        <h3 class="card-title">ANDROID</h3>
+                        <div class="card-subtitle">Native Mobile App</div>
+                        <div class="card-quote">"Fast, reliable Android apps built for Google Play reach"</div>
+
+                        <div class="features-header">
+                            <span>KEY DELIVERABLES</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="var(--gold-main)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </div>
+
+                        <ul class="feature-list">
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Modern Material UI/UX Design</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Kotlin / Java Native Architecture</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Push Notifications &amp; Alerts</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>REST API &amp; Backend Integration</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Payment Gateway Setup</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Admin Panel Access</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Google Play Store Submission</li>
+                            <li class="feature-item special"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>2 Months Free Support</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="suitable-box">
+                            <div class="suitable-title">SUITABLE FOR</div>
+                            <div class="suitable-tags">
+                                <span class="suitable-tag">Startups</span>
+                                <span class="suitable-tag">Retail &amp; Grocery</span>
+                                <span class="suitable-tag">Service Bookings</span>
+                                <span class="suitable-tag">Local Delivery</span>
+                            </div>
+                        </div>
+                        <button onclick="openModal('ANDROID APP DEVELOPMENT')" class="btn btn-gold" style="width: 100%;">Request Android Quote</button>
+                    </div>
+                </div>
+
+                <!-- 2. IOS APP -->
+                <div class="plan-card">
+                    <div>
+                        <div class="card-icon-wrap">
+                            <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14zm-5-3c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"/></svg>
+                        </div>
+                        <h3 class="card-title">iOS APP</h3>
+                        <div class="card-subtitle">Apple Ecosystem App</div>
+                        <div class="card-quote">"Refined iPhone &amp; iPad apps crafted for performance"</div>
+
+                        <div class="features-header">
+                            <span>KEY DELIVERABLES</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="var(--gold-main)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </div>
+
+                        <ul class="feature-list">
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Apple HIG Premium UI/UX</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Native Swift Development</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Face ID / Biometric Security</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Smooth Animations &amp; Gestures</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>In-App Purchases &amp; Payments</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Push Notifications Setup</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>App Store Review Submission</li>
+                            <li class="feature-item special"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>2 Months Free Support</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="suitable-box">
+                            <div class="suitable-title">SUITABLE FOR</div>
+                            <div class="suitable-tags">
+                                <span class="suitable-tag">Luxury Brands</span>
+                                <span class="suitable-tag">FinTech</span>
+                                <span class="suitable-tag">Fitness &amp; Health</span>
+                                <span class="suitable-tag">SaaS Products</span>
+                            </div>
+                        </div>
+                        <button onclick="openModal('IOS APP DEVELOPMENT')" class="btn btn-gold" style="width: 100%;">Request iOS Quote</button>
+                    </div>
+                </div>
+
+                <!-- 3. CROSS-PLATFORM APP -->
+                <div class="plan-card highlighted">
+                    <div class="popular-badge">Most Popular</div>
+                    <div>
+                        <div class="card-icon-wrap">
+                            <svg viewBox="0 0 24 24"><path d="M4 6h18V4H4c-1.1 0-2 .9-2 2v11H0v3h14v-3H4V6zm19 2h-6c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h6c.55 0 1-.45 1-1V9c0-.55-.45-1-1-1zm-1 9h-4v-7h4v7z"/></svg>
+                        </div>
+                        <h3 class="card-title">HYBRID APP</h3>
+                        <div class="card-subtitle">Flutter / React Native</div>
+                        <div class="card-quote">"One codebase powering both Android &amp; iOS apps"</div>
+
+                        <div class="features-header">
+                            <span>KEY DELIVERABLES</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="var(--gold-main)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </div>
+
+                        <ul class="feature-list">
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Android + iOS Dual Launch</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Custom UI/UX &amp; Dark/Light Mode</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Real-Time Chat &amp; Notifications</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>GPS Maps &amp; Live Tracking</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Razorpay / UPI / Card Payments</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Web Admin Dashboard</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Both Store Deployments</li>
+                            <li class="feature-item special"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>3 Months Free Support</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="suitable-box">
+                            <div class="suitable-title">SUITABLE FOR</div>
+                            <div class="suitable-tags">
+                                <span class="suitable-tag">E-Commerce</span>
+                                <span class="suitable-tag">Food Delivery</span>
+                                <span class="suitable-tag">EdTech</span>
+                                <span class="suitable-tag">Healthcare</span>
+                                <span class="suitable-tag">Growing Brands</span>
+                            </div>
+                        </div>
+                        <button onclick="openModal('CROSS-PLATFORM APP DEVELOPMENT')" class="btn btn-gold" style="width: 100%;">Request Hybrid Quote</button>
+                    </div>
+                </div>
+
+                <!-- 4. ENTERPRISE CUSTOM APP -->
+                <div class="plan-card">
+                    <div>
+                        <div class="card-icon-wrap">
+                            <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+                        </div>
+                        <h3 class="card-title">CUSTOM APP</h3>
+                        <div class="card-subtitle">Enterprise Mobility</div>
+                        <div class="card-quote">"Multi-role ecosystems engineered to scale effortlessly"</div>
+
+                        <div class="features-header">
+                            <span>KEY DELIVERABLES</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="var(--gold-main)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </div>
+
+                        <ul class="feature-list">
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Customer + Vendor + Admin Apps</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Scalable Cloud Backend &amp; DB</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>CRM / ERP &amp; Third-Party APIs</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Role-Based Access &amp; Audit Logs</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Analytics &amp; Reporting Console</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Automated Testing &amp; Security</li>
+                            <li class="feature-item special"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>Dedicated Project Manager</li>
+                            <li class="feature-item special"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>Ongoing Maintenance Support</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="suitable-box">
+                            <div class="suitable-title">SUITABLE FOR</div>
+                            <div class="suitable-tags">
+                                <span class="suitable-tag">Marketplaces</span>
+                                <span class="suitable-tag">Logistics</span>
+                                <span class="suitable-tag">Real Estate</span>
+                                <span class="suitable-tag">Enterprises</span>
+                            </div>
+                        </div>
+                        <button onclick="openModal('ENTERPRISE CUSTOM APP')" class="btn btn-gold" style="width: 100%;">Request Enterprise Quote</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Marketing Services Section -->
+    <section id="digital-marketing" class="services-extra-section alt-bg">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">Growth &amp; Visibility</span>
+                <h2 class="section-title heading-font" style="margin-top: 0.75rem;">Digital Marketing <span class="gold-text">Services</span></h2>
+                <p class="section-desc">Data-driven campaigns that put your brand in front of the right audience, generate qualified leads, and maximize ROI.</p>
+                <div class="tech-pill-row">
+                    <span class="tech-pill">SEO &amp; Local SEO</span>
+                    <span class="tech-pill">Google Ads (PPC)</span>
+                    <span class="tech-pill">Meta / Instagram Ads</span>
+                    <span class="tech-pill">Social Media Management</span>
+                    <span class="tech-pill">Content &amp; Reels</span>
+                    <span class="tech-pill">Analytics &amp; Conversion</span>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <!-- 1. SEO & LOCAL SEO -->
+                <div class="plan-card">
+                    <div>
+                        <div class="card-icon-wrap">
+                            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                        </div>
+                        <h3 class="card-title">SEO</h3>
+                        <div class="card-subtitle">Organic &amp; Local Search</div>
+                        <div class="card-quote">"Climb Google rankings and drive steady organic leads"</div>
+
+                        <div class="features-header">
+                            <span>INCLUDED SERVICES</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="var(--gold-main)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </div>
+
+                        <ul class="feature-list">
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Keyword &amp; Competitor Research</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>On-Page &amp; Meta Optimization</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Technical SEO &amp; Speed Audit</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Google Business Profile Setup</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Quality Backlink Outreach</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Local Citations &amp; Maps Ranking</li>
+                            <li class="feature-item special"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>Monthly Ranking Reports</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="suitable-box">
+                            <div class="suitable-title">SUITABLE FOR</div>
+                            <div class="suitable-tags">
+                                <span class="suitable-tag">Clinics</span>
+                                <span class="suitable-tag">Local Businesses</span>
+                                <span class="suitable-tag">B2B Companies</span>
+                                <span class="suitable-tag">Service Brands</span>
+                            </div>
+                        </div>
+                        <button onclick="openModal('SEO & LOCAL SEO MARKETING')" class="btn btn-gold" style="width: 100%;">Start SEO Campaign</button>
+                    </div>
+                </div>
+
+                <!-- 2. SOCIAL MEDIA MARKETING -->
+                <div class="plan-card highlighted">
+                    <div class="popular-badge">Most Popular</div>
+                    <div>
+                        <div class="card-icon-wrap">
+                            <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+                        </div>
+                        <h3 class="card-title">SOCIAL MEDIA</h3>
+                        <div class="card-subtitle">Branding &amp; Engagement</div>
+                        <div class="card-quote">"Build a loyal community with scroll-stopping content"</div>
+
+                        <div class="features-header">
+                            <span>INCLUDED SERVICES</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="var(--gold-main)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </div>
+
+                        <ul class="feature-list">
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Instagram, Facebook &amp; LinkedIn</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Monthly Content Calendar</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Custom Posters &amp; Carousels</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Reels / Short-Video Scripts</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Hashtag &amp; Caption Copywriting</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Page Scheduling &amp; Engagement</li>
+                            <li class="feature-item special"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>Monthly Growth Insights</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="suitable-box">
+                            <div class="suitable-title">SUITABLE FOR</div>
+                            <div class="suitable-tags">
+                                <span class="suitable-tag">D2C Brands</span>
+                                <span class="suitable-tag">Restaurants</span>
+                                <span class="suitable-tag">Creators</span>
+                                <span class="suitable-tag">Salons &amp; Retail</span>
+                            </div>
+                        </div>
+                        <button onclick="openModal('SOCIAL MEDIA MARKETING')" class="btn btn-gold" style="width: 100%;">Start Social Media</button>
+                    </div>
+                </div>
+
+                <!-- 3. PERFORMANCE ADS / PPC -->
+                <div class="plan-card">
+                    <div>
+                        <div class="card-icon-wrap">
+                            <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+                        </div>
+                        <h3 class="card-title">PAID ADS</h3>
+                        <div class="card-subtitle">Google &amp; Meta PPC</div>
+                        <div class="card-quote">"Targeted lead generation built for measurable ROI"</div>
+
+                        <div class="features-header">
+                            <span>INCLUDED SERVICES</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="var(--gold-main)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </div>
+
+                        <ul class="feature-list">
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Google Search &amp; Display Ads</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Meta Lead &amp; WhatsApp Ads</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Audience &amp; Geo Targeting</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Pixel &amp; Conversion Tracking</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>A/B Ad Copy &amp; Creative Testing</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Retargeting Funnels</li>
+                            <li class="feature-item special"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>ROAS &amp; CPL Optimization</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="suitable-box">
+                            <div class="suitable-title">SUITABLE FOR</div>
+                            <div class="suitable-tags">
+                                <span class="suitable-tag">Real Estate</span>
+                                <span class="suitable-tag">Education</span>
+                                <span class="suitable-tag">E-Commerce</span>
+                                <span class="suitable-tag">Lead-Gen Agencies</span>
+                            </div>
+                        </div>
+                        <button onclick="openModal('PERFORMANCE ADS & PPC')" class="btn btn-gold" style="width: 100%;">Launch Paid Ads</button>
+                    </div>
+                </div>
+
+                <!-- 4. FULL-FUNNEL GROWTH -->
+                <div class="plan-card">
+                    <div>
+                        <div class="card-icon-wrap">
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <h3 class="card-title">360° GROWTH</h3>
+                        <div class="card-subtitle">Complete Marketing Suite</div>
+                        <div class="card-quote">"End-to-end digital growth managed by specialists"</div>
+
+                        <div class="features-header">
+                            <span>INCLUDED SERVICES</span>
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="var(--gold-main)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        </div>
+
+                        <ul class="feature-list">
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>SEO + Social Media + Paid Ads</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>High-Converting Landing Pages</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Email &amp; WhatsApp Automation</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Influencer &amp; Campaign Strategy</li>
+                            <li class="feature-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>CRM Lead Pipeline Tracking</li>
+                            <li class="feature-item special"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>Dedicated Growth Strategist</li>
+                            <li class="feature-item special"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>Weekly Performance Reviews</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="suitable-box">
+                            <div class="suitable-title">SUITABLE FOR</div>
+                            <div class="suitable-tags">
+                                <span class="suitable-tag">Scaling Brands</span>
+                                <span class="suitable-tag">Enterprises</span>
+                                <span class="suitable-tag">Multi-City Businesses</span>
+                            </div>
+                        </div>
+                        <button onclick="openModal('FULL-FUNNEL DIGITAL MARKETING')" class="btn btn-gold" style="width: 100%;">Request Growth Plan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Canish Digital Section -->
+    <section id="why-us" class="why-us-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">The Canish Distinction</span>
+                <h2 class="section-title heading-font" style="margin-top: 0.75rem;">WHY CHOOSE <span class="gold-text">CANISH DIGITAL?</span></h2>
+                <p class="section-desc">We blend modern design aesthetics with rock-solid code to engineer solutions that convert visitors into loyal clients.</p>
+            </div>
+
+            <div class="features-pillars">
+                <!-- Pillar 1 -->
+                <div class="pillar-card">
+                    <div class="pillar-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 21l3.58-.6c1.23.47 2.57.73 3.97.73 4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 16c-1.32 0-2.58-.33-3.69-.93l-.26-.15-2.2.37.45-2.11-.17-.27C5.46 14.8 5 13.45 5 12c0-3.86 3.14-7 7-7s7 3.14 7 7-3.14 7-7 7z"/></svg>
+                    </div>
+                    <h4 class="pillar-title">Custom & Creative Designs</h4>
+                    <p class="pillar-desc">Bespoke layouts engineered from scratch to reflect your brand's true identity and premium market positioning.</p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="pillar-card">
+                    <div class="pillar-icon">
+                        <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+                    </div>
+                    <h4 class="pillar-title">Mobile Responsive</h4>
+                    <p class="pillar-desc">Flawless pixel perfection across smartphones, tablets, laptops, and ultra-wide monitor displays.</p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="pillar-card">
+                    <div class="pillar-icon">
+                        <svg viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.48 2.54l2.6 1.53c.56-1.24.88-2.62.88-4.07 0-5.18-3.95-9.45-9-9.95zM12 19c-3.87 0-7-3.13-7-7 0-3.53 2.61-6.43 6-6.92V2.05C5.95 2.55 2 6.82 2 12c0 5.52 4.48 10 10 10 2.67 0 5.1-.98 6.97-2.61l-2.12-2.12C15.54 18.39 13.86 19 12 19z"/></svg>
+                    </div>
+                    <h4 class="pillar-title">SEO & Speed Optimized</h4>
+                    <p class="pillar-desc">Built with strict performance best practices, clean code structures, and search engine friendly markup.</p>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="pillar-card">
+                    <div class="pillar-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8s0 0 0 0z"/></svg>
+                    </div>
+                    <h4 class="pillar-title">Secure & Reliable</h4>
+                    <p class="pillar-desc">Hardened against vulnerabilities with SSL encryption setup, firewalls, and optimized backend configurations.</p>
+                </div>
+
+                <!-- Pillar 5 -->
+                <div class="pillar-card">
+                    <div class="pillar-icon">
+                        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                    </div>
+                    <h4 class="pillar-title">On-Time Delivery</h4>
+                    <p class="pillar-desc">Strict milestone tracking and disciplined project execution to ensure your platform launches right on time.</p>
+                </div>
+
+                <!-- Pillar 6 -->
+                <div class="pillar-card">
+                    <div class="pillar-icon">
+                        <svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>
+                    </div>
+                    <h4 class="pillar-title">Dedicated Support</h4>
+                    <p class="pillar-desc">Direct line to technical engineers post-launch for ongoing assistance, troubleshooting, and advice.</p>
+                </div>
+
+                <!-- Pillar 7 -->
+                <div class="pillar-card" style="grid-column: span 1;">
+                    <div class="pillar-icon">
+                        <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+                    </div>
+                    <h4 class="pillar-title">Scalable Solutions</h4>
+                    <p class="pillar-desc">Modular architecture that expands effortlessly as your business grows and your operational scope widens.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Information Section -->
+    <section id="additional-info" class="services-extra-section alt-bg">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">Good To Know</span>
+                <h2 class="section-title heading-font" style="margin-top: 0.75rem;">Additional <span class="gold-text">Information</span></h2>
+                <p class="section-desc">Everything you need to know about partnering with Canish Digital — from timelines and ownership to our delivery workflow.</p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--gold-main)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        About Canish Digital
+                    </h3>
+                    <p>Based in Koramangala, Bangalore, Canish Digital is a full-service digital partner helping startups, local businesses, and enterprises build high-impact websites, mobile apps, and result-oriented marketing engines under one roof. We focus on transparent communication, clean engineering, and measurable business growth.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--gold-main)"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                        Typical Timelines
+                    </h3>
+                    <ul class="info-list">
+                        <li><span>Basic Website</span><span class="val">5 – 10 Days</span></li>
+                        <li><span>Standard / Premium Site</span><span class="val">2 – 5 Weeks</span></li>
+                        <li><span>Android / iOS / Hybrid App</span><span class="val">4 – 12 Weeks</span></li>
+                        <li><span>Digital Marketing Setup</span><span class="val">3 – 5 Days</span></li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--gold-main)"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                        Ownership &amp; Support
+                    </h3>
+                    <ul class="info-list">
+                        <li><span>Billing Structure</span><span class="val">Milestone-Based</span></li>
+                        <li><span>Code &amp; Account Ownership</span><span class="val">100% Client-Owned</span></li>
+                        <li><span>Admin Panel Training</span><span class="val">Included</span></li>
+                        <li><span>Extended Maintenance</span><span class="val">Optional AMC</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 4-Step Delivery Process -->
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="step-num">01</div>
+                    <h4>Discovery &amp; Planning</h4>
+                    <p>We align on your business goals, target audience, feature scope, and delivery schedule before kicking off.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">02</div>
+                    <h4>UI/UX &amp; Architecture</h4>
+                    <p>Clean wireframes, brand-aligned visual mockups, and technical planning for websites, apps, or campaigns.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">03</div>
+                    <h4>Build, Test &amp; Launch</h4>
+                    <p>Responsive coding, device QA, security checks, and smooth deployment to live servers or app stores.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">04</div>
+                    <h4>Market &amp; Scale</h4>
+                    <p>Post-launch monitoring, SEO &amp; ad optimization, and ongoing technical support to fuel consistent growth.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Accordion -->
+            <div class="faq-wrap">
+                <h3 class="faq-heading">Frequently Asked <span class="gold-text">Questions</span></h3>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                            <span>Do you help publish our mobile app to the Google Play Store and Apple App Store?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes. We assist with build packaging, store listings, screenshots, and submission guidelines for both Google Play and the Apple App Store under your developer accounts.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                            <span>Is the advertising budget included in Digital Marketing packages?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>No. Paid media spend on Google Ads or Meta Ads is billed directly to your own ad account so you retain full transparency and control, separate from our management fee.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                            <span>Can I bundle a website, mobile app, and digital marketing together?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes. We offer custom bundled quotes when you combine web development, app development, and ongoing marketing services—just mention it in the Custom Quote form.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                            <span>What happens after my free support period ends?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>You can opt for a flexible Annual Maintenance Contract (AMC) or request updates on an as-needed basis covering content edits, bug fixes, security patches, and new features.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Direct Inquiry Bar -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title heading-font">Connect With <span class="gold-text">Canish Digital</span></h2>
+                <p class="section-desc">Reach out today for a consultation or directly get your project started.</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Phone -->
+                <div class="contact-card">
+                    <div>
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        </div>
+                        <h4 class="contact-title">Phone & WhatsApp</h4>
+                        <div class="contact-detail">+91 99721 85316</div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <a href="tel:+919972185316" class="btn btn-outline" style="flex: 1; font-size: 0.75rem; padding: 0.5rem;">Call Now</a>
+                        <a href="https://wa.me/919972185316" target="_blank" class="btn btn-gold" style="flex: 1; font-size: 0.75rem; padding: 0.5rem;">WhatsApp</a>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="contact-card">
+                    <div>
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </div>
+                        <h4 class="contact-title">Email Inquiry</h4>
+                        <div class="contact-detail">msuhail2403@gmail.com</div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <a href="mailto:msuhail2403@gmail.com" class="btn btn-outline" style="flex: 1; font-size: 0.75rem; padding: 0.5rem;">Send Email</a>
+                        <button onclick="copyToClipboard('msuhail2403@gmail.com')" class="btn btn-gold" style="flex: 1; font-size: 0.75rem; padding: 0.5rem;">Copy Mail</button>
+                    </div>
+                </div>
+
+                <!-- Address -->
+                <div class="contact-card">
+                    <div>
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        </div>
+                        <h4 class="contact-title">Office Address</h4>
+                        <div class="contact-detail" style="font-size: 0.775rem;">4th Block Koramangala, Bangalore - 560095</div>
+                    </div>
+                    <a href="https://maps.google.com/?q=4th+Block+Koramangala+Bangalore+560095" target="_blank" class="btn btn-outline" style="width: 100%; font-size: 0.75rem; padding: 0.5rem;">View Map</a>
+                </div>
+            </div>
+
+            <!-- Banner CTA Callout -->
+            <div class="banner-cta">
+                <div class="banner-inner">
+                    <div class="banner-text">
+                        <h3>Partner with Canish Digital for a Stronger Online Presence</h3>
+                        <p>Elevate your enterprise with custom, high-converting digital solutions tailored specifically for your business targets.</p>
+                    </div>
+                    <button onclick="openModal()" class="btn btn-gold" style="padding: 0.85rem 2.25rem;">Start Your Project</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-flex">
+                <div>
+                    <strong style="color: var(--text-white);">CANISH DIGITAL</strong> — Design • Develop • Deliver
+                </div>
+                <div>
+                    © <span id="year"></span> CANISH DIGITAL. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Quote Drawer / Modal -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal()" aria-label="Close modal">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+
+            <div class="modal-header">
+                <h3 class="heading-font" style="font-size: 1.4rem; color: var(--text-white);">Get Custom Quote</h3>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">Select your package and send your requirements directly.</p>
+            </div>
+
+            <form id="quoteForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label" for="selectedPlan">Selected Package Tier</label>
+                    <select id="selectedPlan" class="form-control">
+                        <option value="BASIC BUSINESS WEBSITE">BASIC BUSINESS WEBSITE (Up to 5 Pages)</option>
+                        <option value="STANDARD PROFESSIONAL WEBSITE">STANDARD PROFESSIONAL WEBSITE (Up to 15 Pages)</option>
+                        <option value="PREMIUM BUSINESS WEBSITE">PREMIUM BUSINESS WEBSITE (Up to 30 Pages)</option>
+                        <option value="ENTERPRISE CUSTOM WEB SOLUTION">ENTERPRISE CUSTOM WEB SOLUTION (Unlimited Pages)</option>
+                        <option value="Custom Project Requirement">Custom Solution / Application</option>
+                        <optgroup label="App Development Services">
+                            <option value="ANDROID APP DEVELOPMENT">Android App Development (Native)</option>
+                            <option value="IOS APP DEVELOPMENT">iOS App Development (Native Swift)</option>
+                            <option value="CROSS-PLATFORM APP DEVELOPMENT">Cross-Platform App (Flutter / React Native)</option>
+                            <option value="ENTERPRISE CUSTOM APP">Enterprise Custom Mobile App</option>
+                        </optgroup>
+                        <optgroup label="Digital Marketing Services">
+                            <option value="SEO &amp; LOCAL SEO MARKETING">SEO &amp; Local SEO Optimization</option>
+                            <option value="SOCIAL MEDIA MARKETING">Social Media Marketing (SMM)</option>
+                            <option value="PERFORMANCE ADS &amp; PPC">Performance Ads (Google &amp; Meta PPC)</option>
+                            <option value="FULL-FUNNEL DIGITAL MARKETING">360° Full-Funnel Digital Marketing</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="clientName">Your Name *</label>
+                    <input type="text" id="clientName" class="form-control" placeholder="e.g. Alex Morgan" required />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="clientBusiness">Business / Industry</label>
+                    <input type="text" id="clientBusiness" class="form-control" placeholder="e.g. Healthcare, Real Estate, E-commerce" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="clientPhone">Phone / WhatsApp *</label>
+                    <input type="tel" id="clientPhone" class="form-control" placeholder="+91 98765 43210" required />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="clientNotes">Project Requirements / Notes</label>
+                    <textarea id="clientNotes" class="form-control" rows="3" placeholder="Briefly describe your goals or features needed..."></textarea>
+                </div>
+
+                <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-gold" style="flex: 1; font-size: 0.775rem;">Send to WhatsApp</button>
+                    <button type="button" onclick="copyQuoteSummary()" class="btn btn-outline" style="flex: 1; font-size: 0.775rem;">Copy Summary</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Pure Vanilla JavaScript -->
+    <script>
+        // Set dynamic copyright year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Drawer Controls
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+
+        menuToggle.addEventListener('click', () => {
+            mobileDrawer.classList.toggle('active');
+        });
+
+        function closeMobileMenu() {
+            mobileDrawer.classList.remove('active');
+        }
+
+        // Plan Filtering Functionality
+        function filterPlans(category, element) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+
+            const cards = document.querySelectorAll('.plan-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                    card.style.opacity = '1';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Modal Dialog Logic
+        const modalOverlay = document.getElementById('modalOverlay');
+        const selectedPlanInput = document.getElementById('selectedPlan');
+
+        function openModal(planName = '') {
+            if (planName) {
+                let matched = false;
+                for (let i = 0; i < selectedPlanInput.options.length; i++) {
+                    if (selectedPlanInput.options[i].value === planName) {
+                        selectedPlanInput.selectedIndex = i;
+                        matched = true;
+                        break;
+                    }
+                }
+                if (!matched) {
+                    for (let i = 0; i < selectedPlanInput.options.length; i++) {
+                        if (selectedPlanInput.options[i].value.includes(planName.split(' ')[0])) {
+                            selectedPlanInput.selectedIndex = i;
+                            break;
+                        }
+                    }
+                }
+            }
+            modalOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // FAQ Accordion Toggle
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            if (!item) return;
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+            if (!isOpen) item.classList.add('open');
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                closeModal();
+            }
+        });
+
+        // Toast Notification System
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = text;
+            toast.classList.add('active');
+
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3000);
+        }
+
+        // Clipboard Helper
+        function copyToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast('Email address copied to clipboard!');
+                }).catch(() => {
+                    fallbackCopy(text);
+                });
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Email address copied to clipboard!');
+            } catch (err) {
+                showToast('Email: ' + text);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // Form Submit -> WhatsApp Message
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const plan = selectedPlanInput.value;
+            const name = document.getElementById('clientName').value;
+            const business = document.getElementById('clientBusiness').value || 'Not specified';
+            const phone = document.getElementById('clientPhone').value;
+            const notes = document.getElementById('clientNotes').value || 'None';
+
+            const message = `Hello Canish Digital!%0A%0A*New Project Inquiry:*%0A• *Selected Package:* ${encodeURIComponent(plan)}%0A• *Name:* ${encodeURIComponent(name)}%0A• *Business:* ${encodeURIComponent(business)}%0A• *Phone:* ${encodeURIComponent(phone)}%0A• *Notes:* ${encodeURIComponent(notes)}`;
+
+            const whatsappUrl = `https://wa.me/919972185316?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+            closeModal();
+            showToast('Redirecting to WhatsApp...');
+        }
+
+        // Copy Inquiry Summary
+        function copyQuoteSummary() {
+            const plan = selectedPlanInput.value;
+            const name = document.getElementById('clientName').value || 'Client';
+            const business = document.getElementById('clientBusiness').value || 'N/A';
+            const phone = document.getElementById('clientPhone').value || 'N/A';
+            const notes = document.getElementById('clientNotes').value || 'N/A';
+
+            const summary = `CANISH DIGITAL INQUIRY:\nPackage: ${plan}\nName: ${name}\nBusiness: ${business}\nPhone: ${phone}\nNotes: ${notes}`;
+
+            copyToClipboard(summary);
+            closeModal();
+        }
+    </script>
+</body>
+</html>
